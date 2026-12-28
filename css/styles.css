@@ -57,29 +57,29 @@
   --red-text: #A81B24;   /* czerwień dla drobnego tekstu na jasnym tle (kontrast ≥ 4.5) */
   --red-soft: #F26A72;   /* czerwień dla drobnego tekstu na ciemnym tle (kontrast ≥ 4.5) */
   --red-10: #F7E6E7;
-  --ink: #0E1521;
-  --ink-2: #1B2433;
-  --graphite: #2A3344;
-  --muted: #5C5548;
-  --muted-2: #8A8275;
-  --paper: #F4EFE6;
-  --paper-2: #EBE4D6;
-  --off: #FAF8F3;
-  --border: #DCD3C2;
-  --border-strong: #C7BBA3;
+  --ink: #111318;
+  --ink-2: #1A1D23;
+  --graphite: #2B2F37;
+  --muted: #555B66;
+  --muted-2: #7C828D;
+  --paper: #F3F4F6;
+  --paper-2: #E7E9EC;
+  --off: #FFFFFF;
+  --border: #DFE2E6;
+  --border-strong: #C5CAD1;
   --ok: #2F7A3B;
 
   --f-display: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
   --f-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Schemat kolorów „stal” (v2) */
-  --hero-bg: #1B2433;
+  /* Schemat: biel i neutralne szarości, czerwień z logo jako akcent */
+  --hero-bg: #15171C;
   --hero-fg: #ffffff;
-  --body-bg: #EBE4D6;
-  --body-fg: #1B2433;
-  --section-alt: #DCD3C2;
-  --card-bg: #FAF8F3;
+  --body-bg: #FFFFFF;
+  --body-fg: #15171C;
+  --section-alt: #F3F4F6;
+  --card-bg: #FFFFFF;
 }
 
 * { box-sizing: border-box; }
@@ -164,7 +164,7 @@ a { color: inherit; }
 
 /* Top nav */
 .nav {
-  background: rgba(250,248,243,0.92);
+  background: rgba(255,255,255,0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
