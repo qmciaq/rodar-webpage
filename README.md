@@ -1,0 +1,22 @@
+# RODAR — strona firmowa
+
+Statyczna strona PPHU RODAR (Starachowice). Bez kroku budowania: pliki z tego katalogu wgrywa się na serwer tak, jak są.
+
+## Pliki
+
+- `index.html` — cała strona główna (treść, dane strukturalne dla wyszukiwarek w `<head>`)
+- `polityka-prywatnosci.html` — polityka prywatności
+- `css/styles.css` — wygląd, kolory (`:root`), układ na telefon i tablet
+- `js/site.js` — menu mobilne, FAQ, formularz
+- `assets/` — logo, czcionki (hostowane lokalnie), obrazek podglądu linku (`og.jpg`)
+- `robots.txt`, `sitemap.xml` — pliki dla wyszukiwarek
+
+## Do ustawienia przed publikacją
+
+- **Adres strony.** W `index.html`, `polityka-prywatnosci.html`, `robots.txt` i `sitemap.xml` wpisany jest `https://rodar.com.pl/`. Jeśli strona działa pod innym adresem (np. z `www`), trzeba go tam podmienić.
+- **Formularz.** Domyślnie otwiera program pocztowy odwiedzającego z gotową wiadomością do `rodar@rodar.com.pl`. Żeby wiadomości wysyłały się w tle, dodaj do znacznika `<form id="contact-form">` atrybut `data-endpoint="…"` z adresem usługi, która przyjmuje zgłoszenia metodą POST w formacie JSON (pola: `name`, `phone`, `email`, `topic`, `message`).
+- **Dane firmy.** Zmieniając telefon, adres lub godziny w treści, zmień je też w bloku `application/ld+json` na górze `index.html`.
+
+## Pochodzenie
+
+Wygląd i treść pochodzą z projektu „RODAR v2” w Claude Design. Pierwszy szkic (`RODAR.html`) jest w historii repozytorium.
