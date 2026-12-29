@@ -31,9 +31,20 @@
         var isThis = other === item && willOpen;
         other.classList.toggle('open', isThis);
         other.querySelector('.faq-item-q').setAttribute('aria-expanded', isThis ? 'true' : 'false');
-        other.querySelector('.plus').textContent = isThis ? '–' : '+';
       });
     });
+  });
+
+  // ── Godziny otwarcia: wyróżnij dzisiejszy dzień (czas polski) ──
+  var DAYS = { Sun: '0', Mon: '1', Tue: '2', Wed: '3', Thu: '4', Fri: '5', Sat: '6' };
+  var today;
+  try {
+    today = DAYS[new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Warsaw' }).format(new Date())];
+  } catch (err) {
+    today = String(new Date().getDay());
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.hours tr[data-days]'), function (row) {
+    if (row.getAttribute('data-days').split(' ').indexOf(today) !== -1) row.classList.add('is-today');
   });
 
   // ── Formularz kontaktowy ────────────────────────────────────
@@ -76,7 +87,7 @@
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.reset();
-        say('Dziękujemy — odezwiemy się w godzinach pracy biura.');
+        say('Dziękujemy — oddzwonimy w godzinach otwarcia.');
       }).catch(function () {
         say('Nie udało się wysłać wiadomości. Zadzwoń pod +48 602 190 366 lub napisz na ' + EMAIL + '.', true);
       }).then(function () { button.disabled = false; });
