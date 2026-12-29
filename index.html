@@ -32,7 +32,7 @@
   "image": "https://rodar.com.pl/assets/og.jpg",
   "logo": "https://rodar.com.pl/assets/rodar-logo.png",
   "description": "Kasy fiskalne Posnet, Elzab i Datecs, drukarki, terminale POS, PC Market, wdrożenia i KSeF dla małych i średnich firm w województwie świętokrzyskim. PPHU RODAR, od 1998 roku.",
-  "telephone": "+48602190366",
+  "telephone": ["+48602190366", "+48412754440"],
   "email": "rodar@rodar.com.pl",
   "foundingDate": "1998",
   "vatID": "PL6641307149",
@@ -192,9 +192,9 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="site-header" id="top">
+<header class="site-header">
 <nav class="nav" aria-label="Główna nawigacja">
 <div class="nav-inner">
 <a class="nav-logo" href="#top"><img src="assets/rodar-logo-nav.png" alt="" width="59" height="56"><span><span class="wm">RODAR</span><span class="wm-sub">PPHU · od 1998</span></span></a>
@@ -204,8 +204,12 @@
 <a href="#marki">Marki</a>
 <a href="#faq">Pytania</a>
 <a href="#kontakt">Kontakt i dojazd</a>
+<a class="nav-help" href="#pomoc-zdalna">Pomoc zdalna</a>
 </div>
+<div class="nav-phones">
 <a class="nav-phone" href="tel:+48602190366" aria-label="Zadzwoń: 602 190 366"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="lbl">Zadzwoń</span>602 190 366</a>
+<a class="nav-landline" href="tel:+48412754440" aria-label="Zadzwoń, telefon stacjonarny: 41 275 44 40"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c0-4 4.5-6 10-6s10 2 10 6v1.5h-5.5V9h-9v2.5H2z"/><path d="M6 14.5 4.5 20h15L18 14.5"/><circle cx="12" cy="14.5" r="2"/></svg><span class="lbl">stacjonarny</span>41 275 44 40</a>
+</div>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
 </nav>
@@ -227,6 +231,7 @@
 <p>E-faktury są obowiązkowe dla wszystkich firm. Sprawdzamy gotowość firmy, wdrażamy program do e-faktur i ustawiamy połączenie z KSeF.</p>
 <a href="#formularz">Sprawdź gotowość firmy <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
+<img class="hero-devices" src="assets/hero-kasy.webp" width="1391" height="776" alt="" fetchpriority="high">
 </div>
 <dl class="hero-facts">
 <div><dt>Biuro i serwis</dt><dd>Al. Armii Krajowej 23, Starachowice<br><a href="#dojazd">Zobacz na mapie</a></dd></div>
@@ -302,7 +307,28 @@
 </div>
 </section>
 
-<section class="s" id="faq" aria-labelledby="faq-h">
+<section class="s" id="pomoc-zdalna" aria-labelledby="remote-h">
+<div class="wrap about">
+<div>
+<h2 class="sec-h2" id="remote-h">Pomoc zdalna</h2>
+<p class="sec-lede">Wiele problemów z programem lub komputerem w sklepie rozwiązujemy bez dojazdu. Łączymy się przez TeamViewer, a cały czas widać na ekranie, co robimy.</p>
+</div>
+<div>
+<ol class="steps">
+<li><h3>Telefon do nas</h3><p>Prosimy zadzwonić pod numer <a class="link nowrap" href="tel:+48602190366">602 190 366</a> i krótko opisać problem.</p></li>
+<li><h3>Uruchomienie TeamViewer</h3><p>Na komputerze, który wymaga pomocy, trzeba pobrać i otworzyć program „RODAR Pomoc zdalna” (TeamViewer QuickSupport). Nie wymaga instalacji.</p></li>
+<li><h3>Identyfikator i hasło</h3><p>Program pokaże identyfikator i hasło. Po podaniu ich przez telefon łączymy się z komputerem.</p></li>
+</ol>
+<div class="remote-actions">
+<a class="btn btn-primary" href="https://custom.teamviewer.com/rodar" target="_blank" rel="noopener">Pobierz TeamViewer</a>
+<a class="link" href="https://www.teamviewer.com/pl/download/" target="_blank" rel="noopener">Inne wersje na teamviewer.com</a>
+</div>
+<p class="remote-note">Identyfikator i hasło prosimy podawać tylko w rozmowie z nami, pod numerem z tej strony. Zamknięcie programu kończy połączenie.</p>
+</div>
+</div>
+</section>
+
+<section class="s s-tight-top" id="faq" aria-labelledby="faq-h">
 <div class="wrap faq">
 <div class="faq-head">
 <h2 class="sec-h2" id="faq-h">Najczęstsze pytania</h2>
@@ -353,7 +379,7 @@
 <div class="faq-item">
 <h3 class="faq-item-h"><button class="faq-item-q" type="button" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6"><span class="q-text">Jak szybko reagujecie na awarię w godzinach pracy sklepu?</span><span class="plus" aria-hidden="true"></span></button></h3>
 <div class="faq-item-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6"><div class="faq-item-a-inner">
-<p>Telefonicznie od razu. Najpierw próbujemy rozwiązać problem zdalnie, przez TeamViewer. Jeśli to nie wystarczy, staramy się przyjechać w ciągu 24 godzin, a w obrębie Starachowic, Skarżyska i Kielc zwykle tego samego dnia. Stali klienci mają priorytet.</p>
+<p>Telefonicznie od razu. Najpierw próbujemy rozwiązać problem <a class="link" href="#pomoc-zdalna">zdalnie, przez TeamViewer</a>. Jeśli to nie wystarczy, staramy się przyjechać w ciągu 24 godzin, a w obrębie Starachowic, Skarżyska i Kielc zwykle tego samego dnia. Stali klienci mają priorytet.</p>
 </div></div>
 </div>
 <div class="faq-item">
@@ -381,6 +407,7 @@
 <div class="contact">
 <div class="contact-info">
 <a class="contact-phone" href="tel:+48602190366">+48 602 190 366</a><br>
+<a class="contact-landline" href="tel:+48412754440">+48 41 275 44 40 <span>stacjonarny</span></a><br>
 <a class="contact-mail link" href="mailto:rodar@rodar.com.pl">rodar@rodar.com.pl</a>
 <div class="contact-block">
 <h3>Adres</h3>
@@ -454,6 +481,7 @@
 <li><a href="#o-firmie">O firmie</a></li>
 <li><a href="#uslugi">Usługi</a></li>
 <li><a href="#marki">Marki</a></li>
+<li><a href="#pomoc-zdalna">Pomoc zdalna</a></li>
 <li><a href="#faq">Pytania</a></li>
 <li><a href="#kontakt">Kontakt i dojazd</a></li>
 </ul>
@@ -462,6 +490,7 @@
 <h2>Kontakt</h2>
 <ul>
 <li><a class="num" href="tel:+48602190366">+48 602 190 366</a></li>
+<li><a class="num" href="tel:+48412754440">+48 41 275 44 40</a> (stacjonarny)</li>
 <li><a href="mailto:rodar@rodar.com.pl">rodar@rodar.com.pl</a></li>
 <li>Al. Armii Krajowej 23<br>27-200 Starachowice</li>
 </ul>
@@ -479,5 +508,6 @@
 <div class="legal"><span>© 1998–2026 Benedykt Iwoła P.P.H.U. „RODAR” · NIP 664-130-71-49</span><a href="polityka-prywatnosci.html">Polityka prywatności</a></div>
 </div>
 </footer>
+<a class="to-top" href="#top" aria-label="Wróć na górę strony"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
 <script src="js/site.js" defer></script>
 </body></html>
