@@ -15,7 +15,10 @@ Statyczna strona PPHU RODAR (Starachowice). Bez kroku budowania: pliki z tego ka
 
 - **Adres strony.** W `index.html`, `polityka-prywatnosci.html`, `robots.txt` i `sitemap.xml` wpisany jest `https://rodar.com.pl/`. Jeśli strona działa pod innym adresem (np. z `www`), trzeba go tam podmienić.
 - **Formularz.** Domyślnie otwiera program pocztowy odwiedzającego z gotową wiadomością do `rodar@rodar.com.pl`. Żeby wiadomości wysyłały się w tle, dodaj do znacznika `<form id="contact-form">` atrybut `data-endpoint="…"` z adresem usługi, która przyjmuje zgłoszenia metodą POST w formacie JSON (pola: `name`, `phone`, `email`, `topic`, `message`).
-- **Dane firmy.** Zmieniając telefon, adres lub godziny w treści, zmień je też w bloku `application/ld+json` na górze `index.html`.
+- **Dane firmy.** Telefon, adres i godziny otwarcia występują w kilku miejscach: pasek pod nagłówkiem strony głównej, sekcja „Kontakt i dojazd” (tabela godzin), stopka obu stron oraz blok `application/ld+json` na górze `index.html`. Zmieniając je, popraw wszystkie.
+- **Godziny otwarcia.** Skrypt wyróżnia w tabeli dzisiejszy dzień na podstawie atrybutu `data-days` wiersza (0 = niedziela … 6 = sobota). Nie zna świąt.
+- **Mapa.** W sekcji „Kontakt i dojazd” osadzona jest mapa Google z pinezką firmy (`<iframe>`), a przycisk „Wyznacz trasę” otwiera Mapy Google z adresem firmy.
+- **Zdjęcia i logo.** Strona nie ma zdjęć, a logo to mały plik JPG. Warto dodać prawdziwe zdjęcia lokalu i logo w wersji wektorowej (SVG).
 
 ## Pochodzenie
 
