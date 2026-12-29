@@ -18,7 +18,7 @@ Statyczna strona PPHU RODAR (Starachowice). Bez kroku budowania: pliki z tego ka
 - **Dane firmy.** Telefon, adres i godziny otwarcia występują w kilku miejscach: pasek pod nagłówkiem strony głównej, sekcja „Kontakt i dojazd” (tabela godzin), stopka obu stron oraz blok `application/ld+json` na górze `index.html`. Zmieniając je, popraw wszystkie.
 - **Godziny otwarcia.** Skrypt wyróżnia w tabeli dzisiejszy dzień na podstawie atrybutu `data-days` wiersza (0 = niedziela … 6 = sobota). Nie zna świąt.
 - **Mapa.** W sekcji „Kontakt i dojazd” osadzona jest mapa Google z pinezką firmy (`<iframe>`), a przycisk „Wyznacz trasę” otwiera Mapy Google z adresem firmy.
-- **Zdjęcia i logo.** Strona nie ma zdjęć, a logo to mały plik JPG. Warto dodać prawdziwe zdjęcia lokalu i logo w wersji wektorowej (SVG).
+- **Zdjęcia i logo.** Strona nie ma zdjęć lokalu, a logo to plik PNG. Warto dodać prawdziwe zdjęcia i logo w wersji wektorowej (SVG).
 
 ## Pochodzenie
 
