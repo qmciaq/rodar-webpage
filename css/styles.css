@@ -94,7 +94,8 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; }
 p { text-wrap: pretty; }
 address { font-style: normal; }
-section[id] { scroll-margin-top: var(--header-h); }
+section[id], #formularz, #dojazd { scroll-margin-top: var(--header-h); }
+section.s-tight-top[id], .faq-item-q { scroll-margin-top: calc(var(--header-h) + 28px); }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .nowrap { white-space: nowrap; }
