@@ -505,6 +505,7 @@ footer.site .legal { padding-right: 64px; }
   .nav-links { gap: 18px; }
   .nav-links a { white-space: nowrap; }
   .nav-phone .lbl, .nav-landline .lbl { display: none; }
+  .foot-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 960px) {
