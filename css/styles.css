@@ -276,6 +276,10 @@ a:focus-visible, button:focus-visible {
 .brand .meta { margin-top: 10px; font-size: var(--text-small); color: var(--muted); }
 .brand .desc { margin-top: 18px; max-width: 30em; }
 .brand .link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; }
+.banners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; list-style: none; padding: 0; }
+.banners a { display: block; border: 1px solid var(--border-strong); transition: border-color .2s; }
+.banners a:hover, .banners a:focus-visible { border-color: var(--ink); }
+.banners img { display: block; width: 100%; height: auto; }
 .software { margin-top: 0; padding-top: 24px; border-top: 1px solid var(--border-strong); max-width: none; }
 .software b { font-weight: 600; }
 
@@ -445,6 +449,7 @@ footer.site .legal {
   .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .services li { grid-template-columns: minmax(0, 1fr); }
   .brands { grid-template-columns: minmax(0, 1fr); }
+  .banners { grid-template-columns: minmax(0, 1fr); }
   .brand { padding-right: 0; }
   .brand + .brand { padding-left: 0; border-left: 0; border-top: 1px solid var(--border-strong); }
   .faq-item-q { gap: 16px; padding: 18px 0; }
