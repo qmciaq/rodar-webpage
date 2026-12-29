@@ -94,9 +94,9 @@
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.reset();
-        say('Dziękujemy — oddzwonimy w godzinach otwarcia.');
+        say('Dziękujemy za wiadomość. Oddzwonimy w godzinach otwarcia.');
       }).catch(function () {
-        say('Nie udało się wysłać wiadomości. Zadzwoń pod +48 602 190 366 lub napisz na ' + EMAIL + '.', true);
+        say('Nie udało się wysłać wiadomości. Prosimy o telefon pod numer +48 602 190 366 lub e-mail na adres ' + EMAIL + '.', true);
       }).then(function () { button.disabled = false; });
       return;
     }
@@ -112,6 +112,6 @@
     window.location.href = 'mailto:' + EMAIL +
       '?subject=' + encodeURIComponent('Zapytanie ze strony: ' + data.topic) +
       '&body=' + encodeURIComponent(body);
-    say('Otworzyliśmy Twój program pocztowy z gotową wiadomością — wystarczy kliknąć „Wyślij”. Jeśli nic się nie otworzyło, napisz na ' + EMAIL + ' lub zadzwoń pod +48 602 190 366.');
+    say('Gotowa wiadomość powinna otworzyć się w programie pocztowym, wystarczy kliknąć „Wyślij”. Jeśli nic się nie otworzyło, prosimy o e-mail na adres ' + EMAIL + ' lub telefon pod numer +48 602 190 366.');
   });
 })();
