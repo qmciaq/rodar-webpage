@@ -104,7 +104,7 @@ section.s-tight-top[id], .faq-item-q { scroll-margin-top: calc(var(--header-h) +
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--red); outline-offset: 3px; border-radius: var(--radius);
 }
-.hero a:focus-visible, footer.site a:focus-visible { outline-color: #fff; }
+.hero a:focus-visible, .page-head a:focus-visible, footer.site a:focus-visible { outline-color: #fff; }
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100;
@@ -295,6 +295,8 @@ a:focus-visible, button:focus-visible {
 .services li { padding: clamp(18px, 1.8vw, 24px) 0; border-bottom: 1px solid var(--border); }
 .services li:nth-last-child(-n+2) { border-bottom: 0; padding-bottom: 0; }
 .services h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.services h3 a { text-decoration-color: var(--border-strong); transition: color .15s, text-decoration-color .15s; }
+.services h3 a:hover { color: var(--red-text); text-decoration-color: currentColor; }
 .services p { margin-top: 6px; max-width: 38em; color: var(--muted); }
 
 /* Marki */
@@ -422,8 +424,8 @@ a:focus-visible, button:focus-visible {
 /* ─── Stopka ──────────────────────────────────────────────────── */
 
 footer.site { background: var(--ink); color: var(--on-dark); padding: clamp(40px, 4.5vw, 60px) 0 24px; font-size: var(--text-small); }
-.foot-grid { display: grid; grid-template-columns: var(--split); gap: 40px var(--split-gap); }
-.foot-cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; white-space: nowrap; gap: 32px clamp(24px, 4vw, 56px); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px var(--split-gap); }
+.foot-cols { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; white-space: nowrap; gap: 32px clamp(24px, 4vw, 56px); }
 .foot-brand { font-family: var(--f-display); font-weight: 700; font-size: 1.75rem; line-height: 1; letter-spacing: -.02em; color: #fff; }
 .foot-about { margin-top: 16px; max-width: 26em; }
 footer.site h2 { font-family: var(--f-body); font-size: var(--text-small); font-weight: 600; color: #fff; margin-bottom: 10px; letter-spacing: 0; }
@@ -449,6 +451,23 @@ footer.site .legal {
 .to-top:hover { background: var(--red); }
 /* Miejsce w stopce, żeby przycisk nie zasłaniał linku do polityki prywatności */
 footer.site .legal { padding-right: 64px; }
+
+/* ─── Podstrony usług ─────────────────────────────────────────── */
+
+.page-head {
+  padding: clamp(28px, 3vw, 44px) 0 clamp(48px, 6vw, 84px); color: #fff;
+  background:
+    linear-gradient(to right, rgba(11, 15, 20, .82) 40%, rgba(11, 15, 20, .2)),
+    #0B0F14 url('../assets/hero-tlo.webp') no-repeat right bottom / cover;
+}
+.page-head h1 { max-width: 15em; margin-top: clamp(24px, 3vw, 44px); font-size: var(--text-h1); font-weight: 700; line-height: 1.02; letter-spacing: -.03em; }
+.page-head .hero-lede { max-width: 38em; margin-top: 20px; }
+.crumbs { font-size: var(--text-small); color: var(--on-dark); }
+.crumbs a { display: inline-block; padding: 10px 0; }
+.qa h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.qa p { margin-top: 6px; }
+.qa p + h3 { margin-top: 28px; }
+.source { margin-top: 16px; font-size: var(--text-small); color: var(--muted); }
 
 /* ─── Podstrona tekstowa (polityka prywatności) ───────────────── */
 
@@ -495,8 +514,8 @@ footer.site .legal { padding-right: 64px; }
   .ksef { max-width: 520px; }
   .faq-head { position: static; }
   .map { min-height: 400px; }
-  .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-info { max-width: 520px; }
+  .foot-cols { grid-template-columns: repeat(2, auto); }
 }
 
 /* Mniej miejsca w nagłówku: ciaśniejsze menu, żeby pozycje się nie łamały */
@@ -505,7 +524,6 @@ footer.site .legal { padding-right: 64px; }
   .nav-links { gap: 18px; }
   .nav-links a { white-space: nowrap; }
   .nav-phone .lbl, .nav-landline .lbl { display: none; }
-  .foot-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 960px) {

@@ -5,11 +5,13 @@ Statyczna strona PPHU RODAR (Starachowice). Bez kroku budowania: pliki z tego ka
 ## Pliki
 
 - `index.html` — cała strona główna (treść, dane strukturalne dla wyszukiwarek w `<head>`)
+- `kasy-fiskalne-starachowice/`, `serwis-kas-fiskalnych/`, `ksef/`, `pc-market/` — podstrony usług. Ceny i terminy powtarzają się na stronie głównej, więc zmieniając je, popraw oba miejsca (także `application/ld+json`)
+- `404.html` — strona błędu; działa dopiero po dopisaniu `ErrorDocument 404 /404.html` do `.htaccess` na serwerze (dopisać, nie zastępować pliku)
 - `polityka-prywatnosci.html` — polityka prywatności
 - `pomoc/index.html` — krótki adres `rodar.com.pl/pomoc`, przekierowuje do sekcji „Pomoc zdalna” na stronie głównej (tam jest link do TeamViewer)
 - `css/styles.css` — wygląd, kolory (`:root`), układ na telefon i tablet
 - `js/site.js` — menu mobilne, FAQ, formularz
-- `assets/` — logo, czcionki (hostowane lokalnie), obrazek podglądu linku (`og.jpg`)
+- `assets/` — logo, czcionki (hostowane lokalnie), obrazki podglądu linków (`og/`, osobny dla każdej podstrony; `og.jpg` zostaje dla starych podglądów)
 - `robots.txt`, `sitemap.xml` — pliki dla wyszukiwarek
 
 ## Do ustawienia przed publikacją
