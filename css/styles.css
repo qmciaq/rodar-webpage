@@ -487,6 +487,11 @@ footer.site .legal { padding-right: 64px; }
   .hero-grid { align-items: start; min-height: 460px; }
 }
 
+/* Węższy opis, żeby nie nachodził na monitor kasy */
+@media (min-width: 961px) and (max-width: 1360px) {
+  .hero .hero-lede { max-width: min(31em, 41vw); }
+}
+
 /* ─── Układ: tablet i telefon ─────────────────────────────────── */
 
 /* Węższe okna: nagłówek wchodzi na jasną część ściany, więc lewa strona jest przyciemniona */
