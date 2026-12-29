@@ -186,7 +186,15 @@ a:focus-visible, button:focus-visible {
 /* ─── Hero ────────────────────────────────────────────────────── */
 
 .hero { background: var(--ink); color: #fff; padding-top: clamp(48px, 7vw, 104px); }
-.hero { --hero-gap: clamp(48px, 7vw, 96px); }
+.hero { --hero-gap: clamp(48px, 7vw, 96px); position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 1; }
+/* Duże kontury tych samych urządzeń w głębi tła */
+.hero::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: -6%; right: -8%; width: 92%; aspect-ratio: 1070 / 384;
+  background: url('../assets/hero-devices-outline.svg') no-repeat right top / contain;
+  opacity: .07;
+}
 .hero-grid {
   position: relative;
   display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -397,7 +405,7 @@ footer.site .legal {
 @media (max-width: 960px) {
   .hero-grid, .about, .faq, .contact, .form-wrap { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { align-items: start; }
-  .hero-grid::after { display: none; }
+  .hero-grid::after, .hero::before { display: none; }
   .ksef { max-width: 520px; }
   .faq-head { position: static; }
   .map { min-height: 400px; }
