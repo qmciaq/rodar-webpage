@@ -149,7 +149,7 @@ a:focus-visible, button:focus-visible {
   max-width: 1280px; min-height: var(--header-h); margin: 0 auto; padding: 0 var(--gutter);
 }
 .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
-.nav-logo img { width: 42px; height: auto; border-radius: var(--radius); }
+.nav-logo img { width: auto; height: 56px; }
 .nav-logo .wm {
   display: block;
   font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; line-height: 1; letter-spacing: -.01em;
@@ -185,7 +185,7 @@ a:focus-visible, button:focus-visible {
 
 /* ─── Hero ────────────────────────────────────────────────────── */
 
-.hero { --hero-pad: clamp(48px, 7vw, 104px); background: #0B0F14; color: #fff; padding-top: var(--hero-pad); }
+.hero { --hero-pad: clamp(24px, 2.2vw, 40px); background: #0B0F14; color: #fff; padding-top: var(--hero-pad); }
 .hero { --hero-gap: clamp(48px, 7vw, 96px); position: relative; overflow: hidden; }
 .hero > .wrap { position: relative; z-index: 1; }
 .hero-grid {
@@ -278,17 +278,17 @@ a:focus-visible, button:focus-visible {
 .services-note { margin-top: 28px; }
 
 /* Marki */
-.brands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
-.brand { padding: clamp(24px, 3vw, 40px) clamp(24px, 4vw, 56px) clamp(24px, 3vw, 40px) 0; }
-.brand + .brand { padding-left: clamp(24px, 4vw, 56px); padding-right: 0; border-left: 1px solid var(--border-strong); }
+/* Wiersze (baner, nazwa, podtytuł, opis, link) są wspólne dla trzech kolumn dzięki subgrid */
+.brands { --brand-pad: clamp(16px, 2vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--brand-pad) * 2); border-top: 1px solid var(--ink); }
+.brand { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; justify-items: start; align-content: start; padding-block: 32px; }
+.brand + .brand::before { content: ""; position: absolute; inset-block: 0; left: calc(var(--brand-pad) * -1); border-left: 1px solid var(--border-strong); }
 .brand h3 { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; }
 .brand .meta { margin-top: 10px; font-size: var(--text-small); color: var(--muted); }
 .brand .desc { margin-top: 18px; max-width: 30em; }
 .brand .link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; }
-.banners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; list-style: none; padding: 0; }
-.banners a { display: block; border: 1px solid var(--border-strong); transition: border-color .2s; }
-.banners a:hover, .banners a:focus-visible { border-color: var(--ink); }
-.banners img { display: block; width: 100%; height: auto; }
+.brand-banner { display: block; width: 100%; margin-bottom: 24px; border: 1px solid var(--border-strong); transition: border-color .2s; }
+.brand-banner:hover, .brand-banner:focus-visible { border-color: var(--ink); }
+.brand-banner img { display: block; width: 100%; height: auto; }
 .software { margin-top: 0; padding-top: 24px; border-top: 1px solid var(--border-strong); max-width: none; }
 .software b { font-weight: 600; }
 
@@ -413,6 +413,11 @@ footer.site .legal {
 .doc .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 20px; font-size: var(--text-small); text-decoration: none; }
 .doc .back:hover { text-decoration: underline; }
 
+/* Krótki nagłówek: stała wysokość zostawia urządzenia widoczne pod kartą KSeF */
+@media (min-width: 961px) {
+  .hero-grid { align-items: start; min-height: 460px; }
+}
+
 /* ─── Układ: tablet i telefon ─────────────────────────────────── */
 
 /* Węższe okna: nagłówek wchodzi na jasną część ściany, więc lewa strona jest przyciemniona */
@@ -464,7 +469,7 @@ footer.site .legal {
 @media (max-width: 640px) {
   :root { --text-body: 1rem; }
   .nav-logo .wm-sub { display: none; }
-  .nav-logo img { width: 36px; }
+  .nav-logo img { height: 48px; }
   .nav-phone { font-size: 1rem; gap: 8px; }
 
   .hero-actions { flex-direction: column; }
@@ -476,9 +481,9 @@ footer.site .legal {
   .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .services li { grid-template-columns: minmax(0, 1fr); }
   .brands { grid-template-columns: minmax(0, 1fr); }
-  .banners { grid-template-columns: minmax(0, 1fr); }
-  .brand { padding-right: 0; }
-  .brand + .brand { padding-left: 0; border-left: 0; border-top: 1px solid var(--border-strong); }
+  .brand { display: block; }
+  .brand + .brand { border-top: 1px solid var(--border-strong); }
+  .brand + .brand::before { content: none; }
   .faq-item-q { gap: 16px; padding: 18px 0; }
   .map { min-height: 340px; }
   .form .row2 { grid-template-columns: minmax(0, 1fr); }
