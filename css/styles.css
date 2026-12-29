@@ -185,34 +185,37 @@ a:focus-visible, button:focus-visible {
 
 /* ─── Hero ────────────────────────────────────────────────────── */
 
-.hero { background: var(--ink); color: #fff; padding-top: clamp(48px, 7vw, 104px); }
+.hero { --hero-pad: clamp(48px, 7vw, 104px); background: #0B0F14; color: #fff; padding-top: var(--hero-pad); }
 .hero { --hero-gap: clamp(48px, 7vw, 96px); position: relative; overflow: hidden; }
 .hero > .wrap { position: relative; z-index: 1; }
-/* Duże kontury tych samych urządzeń w głębi tła */
-.hero::before {
-  content: ""; position: absolute; z-index: 0; pointer-events: none;
-  top: -6%; right: -8%; width: 92%; aspect-ratio: 1070 / 384;
-  background: url('../assets/hero-devices-outline.svg') no-repeat right top / contain;
-  opacity: .07;
-}
 .hero-grid {
   position: relative;
   display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   gap: clamp(40px, 6vw, 96px); align-items: center;
 }
 .hero-grid > * { position: relative; z-index: 1; }
-/* Rysunek w tle: ekran POS, kasa, drukarka fiskalna i terminal; stoją na linii nad paskiem z adresem, pod kartą KSeF */
+/* Zdjęcie w tle na całą szerokość okna, kończy się na linii nad paskiem z adresem */
+.hero-grid::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: calc(-1 * var(--hero-pad)); bottom: calc(-1 * var(--hero-gap));
+  left: 50%; width: 100vw; margin-left: -50vw;
+  /* lekkie przyciemnienie tylko pod tekstem */
+  background:
+    linear-gradient(to right, rgba(11, 15, 20, .5) 46%, rgba(11, 15, 20, 0) 64%),
+    url('../assets/hero-tlo.webp') no-repeat right bottom / cover;
+}
+/* Ekran POS, kasa, drukarka fiskalna i terminal; stoją na blacie, częściowo za kartą KSeF */
 .hero-grid::after {
   content: ""; position: absolute; z-index: 0; pointer-events: none;
   right: 0; bottom: calc(-1 * var(--hero-gap));
-  width: min(47%, 580px); aspect-ratio: 1070 / 382;
-  background: url('../assets/hero-devices.svg') no-repeat right bottom / contain;
+  width: min(50%, 610px); aspect-ratio: 1391 / 776;
+  background: url('../assets/hero-kasy.webp') no-repeat right bottom / contain;
 }
 .hero h1 {
   font-size: var(--text-h1); font-weight: 700; line-height: 1.03; letter-spacing: -.025em;
   max-width: 15em;
 }
-.hero-lede { margin-top: 28px; max-width: 34em; font-size: var(--text-lede); line-height: 1.55; color: var(--on-dark); }
+.hero-lede { margin-top: 28px; max-width: 31em; font-size: var(--text-lede); line-height: 1.55; color: var(--on-dark); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
 .ksef { align-self: start; background: var(--red); padding: clamp(24px, 3vw, 36px); }
@@ -230,8 +233,14 @@ a:focus-visible, button:focus-visible {
 /* Pasek z adresem i godzinami pod hero */
 .hero-facts {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px);
+  position: relative; z-index: 1;
   margin: var(--hero-gap) 0 0; padding: 24px 0 28px;
-  border-top: 1px solid var(--on-dark-line);
+}
+.hero-facts::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
+  background: url('../assets/hero-pasek.webp') no-repeat center / 100% 100%;
+  border-top: 1px solid rgba(255, 255, 255, .45);
 }
 .hero-facts dt { font-size: .875rem; color: var(--on-dark); }
 .hero-facts dd { margin: 4px 0 0; font-weight: 500; line-height: 1.5; }
@@ -406,10 +415,28 @@ footer.site .legal {
 
 /* ─── Układ: tablet i telefon ─────────────────────────────────── */
 
+/* Węższe okna: nagłówek wchodzi na jasną część ściany, więc lewa strona jest przyciemniona */
+@media (max-width: 1240px) {
+  .hero-grid::before {
+    background:
+      linear-gradient(to right, rgba(11, 15, 20, .62) 45%, rgba(11, 15, 20, 0) 72%),
+      url('../assets/hero-tlo.webp') no-repeat right bottom / cover;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid, .about, .faq, .contact, .form-wrap { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { align-items: start; }
-  .hero-grid::after, .hero::before { display: none; }
+  /* Na telefonie i tablecie urządzenia stoją pod kartą KSeF */
+  .hero-grid::before {
+    background:
+      linear-gradient(#0B0F14 calc(100% - 640px), rgba(11, 15, 20, 0) calc(100% - 320px)),
+      url('../assets/hero-tlo.webp') no-repeat 80% bottom / auto 640px;
+  }
+  .hero-grid::after {
+    position: relative; right: auto; bottom: auto;
+    width: 100%; max-width: 520px; margin-bottom: calc(-1 * var(--hero-gap));
+  }
   .ksef { max-width: 520px; }
   .faq-head { position: static; }
   .map { min-height: 400px; }
