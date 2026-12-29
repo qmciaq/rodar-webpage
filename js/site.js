@@ -42,6 +42,15 @@
     });
   });
 
+  // ── Przycisk „na górę”: widoczny, gdy nagłówek strony zniknie z ekranu ──
+  var toTop = document.querySelector('.to-top');
+  var hero = document.querySelector('.hero');
+  if (toTop && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      toTop.classList.toggle('visible', !entries[entries.length - 1].isIntersecting);
+    }).observe(hero);
+  }
+
   // ── Godziny otwarcia: wyróżnij dzisiejszy dzień (czas polski) ──
   var DAYS = { Sun: '0', Mon: '1', Tue: '2', Wed: '3', Thu: '4', Fri: '5', Sat: '6' };
   var today;

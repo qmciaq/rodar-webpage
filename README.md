@@ -6,6 +6,7 @@ Statyczna strona PPHU RODAR (Starachowice). Bez kroku budowania: pliki z tego ka
 
 - `index.html` — cała strona główna (treść, dane strukturalne dla wyszukiwarek w `<head>`)
 - `polityka-prywatnosci.html` — polityka prywatności
+- `pomoc/index.html` — krótki adres `rodar.com.pl/pomoc`, przekierowuje do sekcji „Pomoc zdalna” na stronie głównej (tam jest link do TeamViewer)
 - `css/styles.css` — wygląd, kolory (`:root`), układ na telefon i tablet
 - `js/site.js` — menu mobilne, FAQ, formularz
 - `assets/` — logo, czcionki (hostowane lokalnie), obrazek podglądu linku (`og.jpg`)
