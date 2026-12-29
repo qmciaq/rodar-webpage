@@ -176,14 +176,21 @@ a:focus-visible, button:focus-visible {
 }
 .nav-links .nav-help:hover { background: var(--red); color: #fff; }
 
+.nav-phones { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; }
 .nav-phone {
-  margin-left: auto;
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 30px;
   font-weight: 700; font-size: 1.0625rem; text-decoration: none; white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .nav-phone svg { color: var(--red); flex-shrink: 0; }
 .nav-phone:hover { color: var(--red-text); }
+.nav-landline {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 26px;
+  font-weight: 600; font-size: .9375rem; line-height: 1; text-decoration: none; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.nav-landline:hover { color: var(--red-text); }
+.nav-landline .lbl { font-weight: 500; font-size: .8125rem; color: var(--muted); }
 .nav-phone .lbl { font-weight: 500; font-size: .875rem; color: var(--muted); }
 
 .nav-toggle {
@@ -492,11 +499,11 @@ footer.site .legal { padding-right: 64px; }
 }
 
 /* Mniej miejsca w nagłówku: ciaśniejsze menu, żeby pozycje się nie łamały */
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .nav-inner { gap: 24px; }
   .nav-links { gap: 18px; }
   .nav-links a { white-space: nowrap; }
-  .nav-phone .lbl { display: none; }
+  .nav-phone .lbl, .nav-landline .lbl { display: none; }
 }
 
 @media (max-width: 960px) {
@@ -520,7 +527,9 @@ footer.site .legal { padding-right: 64px; }
   :root { --text-body: 1rem; }
   .nav-logo .wm-sub { display: none; }
   .nav-logo img { height: 48px; }
-  .nav-phone { font-size: 1rem; gap: 8px; }
+  /* Na telefonie jeden numer w nagłówku: łatwiej trafić palcem; stacjonarny jest w kontakcie i stopce */
+  .nav-phone { font-size: 1rem; gap: 8px; min-height: 44px; }
+  .nav-landline { display: none; }
 
   .hero-actions { flex-direction: column; }
   .hero-actions .btn, .contact-info .btn, .form-foot .btn, .remote-actions .btn { width: 100%; }
