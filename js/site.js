@@ -34,6 +34,13 @@
       });
     });
   });
+  // Link do pytania od razu rozwija odpowiedź
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#faq-q-"]'), function (link) {
+    link.addEventListener('click', function () {
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      if (target && target.getAttribute('aria-expanded') !== 'true') target.click();
+    });
+  });
 
   // ── Godziny otwarcia: wyróżnij dzisiejszy dzień (czas polski) ──
   var DAYS = { Sun: '0', Mon: '1', Tue: '2', Wed: '3', Thu: '4', Fri: '5', Sat: '6' };
