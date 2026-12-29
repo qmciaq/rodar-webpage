@@ -354,7 +354,13 @@ a:focus-visible, button:focus-visible {
   font-family: var(--f-display); font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em;
   text-decoration: none; font-variant-numeric: tabular-nums;
 }
-.contact-phone:hover { color: var(--red-text); }
+.contact-landline {
+  display: inline-flex; align-items: baseline; gap: 10px; padding: 8px 0;
+  font-size: var(--text-h3); font-weight: 600; line-height: 1.2;
+  text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.contact-landline span { font-size: var(--text-small); font-weight: 400; color: var(--muted); }
+.contact-phone:hover, .contact-landline:hover { color: var(--red-text); }
 .contact-mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: var(--text-lede); }
 .contact-block { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border-strong); }
 .contact-block h3 { font-family: var(--f-body); font-size: .875rem; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
