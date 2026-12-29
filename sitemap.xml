@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rodar.com.pl/</loc></url>
-  <url><loc>https://rodar.com.pl/polityka-prywatnosci.html</loc></url>
+  <url><loc>https://rodar.com.pl/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://rodar.com.pl/kasy-fiskalne-starachowice/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://rodar.com.pl/serwis-kas-fiskalnych/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://rodar.com.pl/ksef/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://rodar.com.pl/pc-market/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://rodar.com.pl/polityka-prywatnosci.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
